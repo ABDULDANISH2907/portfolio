@@ -1,0 +1,65 @@
+.contact-section { margin: auto; padding: 120px 0 80px; scroll-margin-top: 110px; }
+
+.contact-container {
+  width: var(--cWidth); max-width: 1080px; margin: auto;
+  border-top: 1px solid rgba(185,28,28,0.22);
+  padding: 56px 16px 0;
+  box-sizing: border-box;
+}
+.contact-container > h3 {
+  font-family: "Cinzel", serif;
+  font-size: 11px; letter-spacing: 0.36em;
+  text-transform: uppercase; color: var(--accent);
+  margin: 0 0 44px; opacity: 0.68;
+}
+.contact-container > h3::before { content: "⚔ "; }
+
+.contact-flex { display: flex; gap: 56px; flex-wrap: wrap; }
+
+.contact-box {
+  flex: 1; min-width: 180px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.contact-box h4 {
+  font-family: "Cinzel", serif;
+  font-size: 10px; letter-spacing: 0.26em;
+  text-transform: uppercase; color: var(--text-muted);
+  margin: 0 0 4px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(185,28,28,0.18);
+}
+.contact-box p {
+  font-family: "Crimson Text", serif;
+  font-size: 16px; color: var(--text-muted); margin: 0; line-height: 1.6;
+}
+.contact-social {
+  font-family: "Cinzel", serif; font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex; align-items: center; gap: 8px;
+  transition: color 0.28s, transform 0.28s;
+  width: fit-content;
+}
+.contact-social:hover { color: var(--accent); transform: translateX(4px); }
+.contact-social svg { font-size: 14px; transition: transform 0.28s; }
+.contact-social:hover svg { transform: translate(3px,-3px); }
+
+.contact-box:last-child h2 {
+  font-family: "Cinzel", serif;
+  font-size: clamp(15px, 2vw, 18px);
+  font-weight: 700; line-height: 1.55;
+  color: var(--text-muted); letter-spacing: 0.04em; margin: 0;
+}
+.contact-box:last-child h2 span {
+  color: var(--accent); display: block;
+  font-size: clamp(18px, 2.5vw, 22px);
+  text-shadow: 0 0 22px rgba(220,38,38,0.32);
+}
+.contact-box h5 {
+  font-family: "Crimson Text", serif;
+  font-size: 14px; font-weight: 400;
+  color: var(--text-muted); margin: 14px 0 0;
+  display: flex; align-items: center; gap: 6px; opacity: 0.48;
+}
+
+@media (max-width: 768px) { .contact-flex { flex-direction: column; gap: 32px; } }

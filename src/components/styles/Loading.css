@@ -1,0 +1,215 @@
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: var(--bg);
+  z-index: 999999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.loading-screen::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 900px 600px at 50% 65%, rgba(185,28,28,0.16), transparent 70%),
+    radial-gradient(ellipse 350px 220px at 50% 55%, rgba(220,38,38,0.10), transparent 60%);
+  animation: loadGlow 3.2s ease-in-out infinite alternate;
+}
+@keyframes loadGlow { from { opacity: 0.55; } to { opacity: 1; } }
+
+.loading-header {
+  width: var(--cWidth);
+  max-width: var(--cMaxWidth);
+  position: fixed;
+  z-index: 9999999999;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 0;
+  left: 50%;
+  transform: translateX(-50%);
+  top: 0;
+}
+.loader-title {
+  font-family: "Cinzel", serif;
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: 0.28em;
+  color: var(--accent);
+  text-shadow: 0 0 20px rgba(220,38,38,0.55);
+  animation: titleFlicker 4s ease-in-out infinite;
+}
+.loader-title::before { content: "⚔ "; font-size: 12px; opacity: 0.7; }
+@keyframes titleFlicker {
+  0%,88%,100% { opacity: 1; }
+  91% { opacity: 0.7; }
+  93% { opacity: 1; text-shadow: 0 0 32px rgba(220,38,38,0.85); }
+}
+
+.loaderGame-container {
+  width: 160px; height: 14px;
+  background: rgba(185,28,28,0.14);
+  border: 1px solid rgba(185,28,28,0.3);
+  border-radius: 2px;
+  overflow: hidden;
+  transition: opacity 0.4s;
+}
+.loader-out .loaderGame-container { opacity: 0; }
+.loaderGame-in {
+  height: 100%;
+  background: linear-gradient(90deg, #7f1d1d, #dc2626, #fca5a5);
+  animation: healthBar 2.8s ease-in-out infinite alternate;
+  box-shadow: 0 0 10px rgba(220,38,38,0.6);
+}
+@keyframes healthBar { from { width: 20%; } to { width: 88%; } }
+.loaderGame-line, .loaderGame-ball { display: none; }
+
+.loading-marquee {
+  position: absolute;
+  top: 50%; left: 0;
+  width: 100%;
+  transform: translateY(-50%);
+  color: rgba(185,28,28,0.07);
+  font-family: "Cinzel", serif;
+  font-size: clamp(48px, 8vw, 90px);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.loading-marquee span { padding: 0 48px; position: relative; }
+.loading-marquee span::before {
+  content: "⚔";
+  position: absolute;
+  left: 8px; top: 50%;
+  transform: translateY(-50%);
+  font-size: 22px;
+  color: rgba(185,28,28,0.12);
+}
+
+.loading-wrap {
+  --Lsize: 150px;
+  padding: 6px;
+  position: relative;
+  border-radius: 3px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(185,28,28,0.45);
+  overflow: hidden;
+  transition: 0.82s ease-in-out;
+  transition-delay: 0.18s;
+  box-shadow: 0 0 50px rgba(185,28,28,0.25), 0 16px 50px rgba(0,0,0,0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-width: 0; min-height: 0;
+}
+.loading-clicked {
+  transition-delay: 0ms;
+  transition-timing-function: cubic-bezier(0.33,0.11,1,0.72);
+  min-width: calc(100vw + 4000px);
+  min-height: calc(100vh + 500px);
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--bg);
+}
+.loading-hover {
+  background: #dc2626;
+  width: 180px; height: 90px;
+  position: absolute;
+  top: var(--mouse-y, 50%); left: var(--mouse-x, 50%);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  filter: blur(40px);
+  opacity: 0.35;
+  transition: opacity 0.4s;
+  pointer-events: none;
+}
+.loading-wrap:hover .loading-hover { opacity: 0.55; }
+.loading-clicked .loading-hover { opacity: 0 !important; }
+
+.loading-button {
+  padding: 22px 54px;
+  border-radius: 2px;
+  background: var(--bg-surface);
+  border: 1px solid rgba(185,28,28,0.4);
+  font-family: "Cinzel", serif;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text);
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(220,38,38,0.14);
+}
+.loading-button::before {
+  content: "";
+  position: absolute;
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  background: rgba(220,38,38,0.22);
+  top: var(--mouse-y, 50%); left: var(--mouse-x, 50%);
+  transform: translate(-50%,-50%);
+  filter: blur(28px);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.loading-button:hover::before { opacity: 1; }
+.loading-clicked .loading-button { overflow: visible; }
+.loading-clicked .loading-button::before { opacity: 0; }
+
+.loading-container {
+  position: absolute;
+  width: 100%;
+  max-width: var(--Lsize);
+  top: 50%; left: 54px;
+  transform: translateY(-50%);
+  z-index: 3;
+  transition: max-width 1s ease;
+}
+.loading-complete .loading-container { max-width: 0; }
+
+.loading-content { background: var(--bg-surface); overflow: hidden; width: 100%; transition: 0.6s; }
+.loading-content-in {
+  width: var(--Lsize); overflow: hidden;
+  font-family: "Cinzel", serif; font-size: 14px; letter-spacing: 0.1em;
+  position: relative;
+}
+.loading-content span {
+  font-weight: 400;
+  position: absolute; top: 50%; right: 0;
+  transform: translateY(-50%);
+  opacity: 0.65; color: var(--accent);
+}
+.loading-box {
+  position: absolute; right: 0; top: 50%;
+  transform: translate(100%,-50%);
+  width: 3px; height: 18px;
+  background: var(--accent);
+  box-shadow: 0 0 7px var(--accent);
+  animation: blink 1s linear infinite;
+}
+.loading-complete .loading-box { animation: blinkDone 0.3s 1s forwards; }
+@keyframes blink { 0%,100%{opacity:0} 25%,75%{opacity:1} }
+@keyframes blinkDone { to { opacity: 0; } }
+
+.loading-content2 {
+  width: var(--Lsize); max-width: var(--Lsize);
+  overflow: hidden;
+  display: flex; justify-content: center; align-items: center;
+  font-family: "Cinzel", serif; letter-spacing: 0.14em;
+  text-transform: uppercase; font-size: 14px;
+  color: var(--accent); transition: 1s;
+}
+.loading-clicked .loading-content2 { opacity: 0; transition: 0.5s; overflow: visible; }
+.loading-clicked .loading-content2 span { transform: translateY(100px); opacity: 0; transition: 1s; }
+
+@media (min-width: 1400px) {
+  .loading-wrap { --Lsize: 200px; }
+  .loading-button { padding: 28px 68px; font-size: 18px; }
+  .loading-container { left: 68px; }
+}

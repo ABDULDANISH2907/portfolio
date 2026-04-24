@@ -1,0 +1,59 @@
+.icons-section {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 12px;
+  z-index: 50;
+}
+@media (max-height: 600px) { .icons-section { display: none; } }
+@media (max-width: 640px) {
+  .icons-section { left: auto; right: 16px; transform: none; bottom: 16px; }
+  .resume-button { display: none; }
+}
+
+.social-icons {
+  display: flex; gap: 4px;
+  background: rgba(6,2,2,0.82);
+  border: 1px solid rgba(185,28,28,0.22);
+  padding: 8px 12px; border-radius: 3px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 28px rgba(0,0,0,0.55), 0 0 18px rgba(185,28,28,0.06);
+}
+.social-icons span {
+  width: 34px; height: 34px;
+  display: flex; align-items: center; justify-content: center;
+  position: relative; cursor: pointer;
+}
+.social-icons span a {
+  position: absolute;
+  left: var(--siLeft, 50%); top: var(--siTop, 50%);
+  transform: translate(-50%,-50%);
+  color: var(--text-muted); font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+  transition: color 0.24s;
+}
+.social-icons span:hover a {
+  color: var(--accent);
+  filter: drop-shadow(0 0 6px rgba(220,38,38,0.6));
+}
+
+.resume-button {
+  font-family: "Cinzel", serif; font-size: 9px;
+  letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--accent);
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px;
+  border: 1px solid rgba(185,28,28,0.32);
+  border-radius: 2px;
+  background: rgba(185,28,28,0.05);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.resume-button:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 0 22px rgba(220,38,38,0.2);
+  color: var(--text);
+  background: rgba(185,28,28,0.1);
+}
+.resume-button span { font-size: 14px; display: flex; }

@@ -1,0 +1,7 @@
+.hover-link { overflow: hidden; display: block; line-height: 1; }
+.hover-in {
+  display: flex; flex-direction: column;
+  transition: transform 0.38s cubic-bezier(0.16,1,0.3,1);
+}
+.hover-in div { display: block; color: var(--accent); }
+.hover-link:hover .hover-in { transform: translateY(-50%); }
